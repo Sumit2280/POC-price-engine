@@ -1,0 +1,4 @@
+{
+  "name": "Gemini Jewelry Inference Engine",
+  "description": "An AI-powered application that analyzes jewelry images to infer technical parameters (weight, carat, complexity) and calculates real-time pricing estimates based on configurable business rules."
+}
