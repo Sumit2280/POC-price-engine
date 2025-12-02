@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Upload, Settings, Info, Camera } from 'lucide-react';
-import { InferredParameters, PricingConfig, CostBreakdown, MarketRates, Country } from './types';
-import { DEFAULT_CONFIG, DEFAULT_INFERENCE, MOCK_MARKET_RATES } from './constants';
-import processImageAnalysis from './services/geminiService';
-import { calculatePricing } from './services/pricingService';
-import InferenceForm from './components/InferenceForm';
-import ResultsPanel from './components/ResultsPanel';
+import { InferredParameters, PricingConfig, CostBreakdown, Country } from '../types';
+import { DEFAULT_CONFIG, DEFAULT_INFERENCE, MOCK_MARKET_RATES } from '../constants';
+import { calculatePricing } from '../services/pricingService';
+import InferenceForm from '../components/InferenceForm';
+import ResultsPanel from '../components/ResultsPanel';
 
-const App: React.FC = () => {
+const Home: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -33,7 +32,7 @@ const App: React.FC = () => {
       const objectUrl = URL.createObjectURL(selectedFile);
       setPreviewUrl(objectUrl);
 
-      // Convert to Base64 for API
+      // Convert to Base64 for API (without compression)
       const reader = new FileReader();
       reader.onloadend = async () => {
         const base64String = (reader.result as string).split(',')[1];
@@ -46,7 +45,20 @@ const App: React.FC = () => {
   const analyze = async (base64: string, mimeType: string) => {
     setIsAnalyzing(true);
     try {
-      const result = await processImageAnalysis(base64, mimeType);
+      const response = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ base64Image: base64, mimeType }),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Analysis failed');
+      }
+
+      const result = await response.json();
       setInferredData(result);
     } catch (error) {
       console.error("Analysis error", error);
@@ -203,4 +215,4 @@ const App: React.FC = () => {
   );
 };
 
-export default App;
+export default Home;

@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold-50: #fefaf5;
+  --gold-100: #fef3e7;
+  --gold-200: #fde4c3;
+  --gold-300: #fbd5a0;
+  --gold-400: #d1a06d;
+  --gold-600: #b8860b;
+  --gold-700: #9a6f0a;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.text-gold-50 { color: var(--gold-50); }
+.text-gold-400 { color: var(--gold-400); }
+.text-gold-600 { color: var(--gold-600); }
+.text-gold-700 { color: var(--gold-700); }
+.text-gold-900 { color: #5c4a23; }
+
+.bg-gold-50 { background-color: var(--gold-50); }
+.bg-gold-600 { background-color: var(--gold-600); }
+
+.border-gold-200 { border-color: var(--gold-200); }
+.border-gold-300 { border-color: var(--gold-300); }
+.border-gold-400 { border-color: var(--gold-400); }
+
+.focus\:ring-gold-400:focus {
+  --tw-ring-color: var(--gold-400);
+}
+
+.focus\:border-gold-400:focus {
+  border-color: var(--gold-400);
+}
+
+.hover\:border-gold-400:hover {
+  border-color: var(--gold-400);
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f5f5f4;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
