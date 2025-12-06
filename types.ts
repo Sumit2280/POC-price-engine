@@ -43,6 +43,17 @@ export interface InferredParameters {
   // Template specific overrides
   explicitLaborCost?: number;
   explicitFindingsCost?: number;
+  
+  // Matched template details for comparison
+  matchedTemplate?: JewelryTemplate;
+  
+  // Original AI values before template application
+  aiOriginalValues?: {
+    metalWeightGrams: number;
+    gemstoneTotalCarat: number;
+    complexity: Complexity;
+    subtype: string;
+  };
 }
 
 export interface PricingConfig {

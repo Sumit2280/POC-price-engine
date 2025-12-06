@@ -123,7 +123,16 @@ export default async function handler(
     if (matchedTemplate && data.confidenceScore > 70) {
       console.log(`Matched Template: ${matchedTemplate.id}`);
       
+      // Store original AI values before template override
+      data.aiOriginalValues = {
+        metalWeightGrams: data.metalWeightGrams,
+        gemstoneTotalCarat: data.gemstoneTotalCarat,
+        complexity: data.complexity,
+        subtype: data.subtype
+      };
+      
       data.templateId = matchedTemplate.id;
+      data.matchedTemplate = matchedTemplate;
       data.subtype = matchedTemplate.description;
       data.metalWeightGrams = matchedTemplate.metalWeight;
       data.complexity = matchedTemplate.complexity;

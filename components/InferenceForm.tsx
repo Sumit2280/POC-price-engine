@@ -1,6 +1,6 @@
 import React from 'react';
 import { InferredParameters, JewelryType, MetalType, Complexity } from '../types';
-import { CheckCircle, AlertTriangle, RefreshCw, Database, Tag } from 'lucide-react';
+import { CheckCircle, AlertTriangle, RefreshCw, Database, Tag, Upload } from 'lucide-react';
 
 interface Props {
   data: InferredParameters;
@@ -26,15 +26,15 @@ const InferenceForm: React.FC<Props> = ({ data, onUpdate, isAnalyzing }) => {
           <p className="text-xs text-stone-500 mt-1">AI Analysis & Template Matching</p>
         </div>
         <div className="flex flex-col items-end">
-             {data.confidenceScore > 0 && (
+             {data && data.confidenceScore > 0 && (
                 <div className={`flex items-center gap-1.5 font-medium ${confidenceColor}`}>
                     {data.confidenceScore > 70 ? <CheckCircle size={16} /> : <AlertTriangle size={16} />}
                     <span>{data.confidenceScore}% Confidence</span>
                 </div>
              )}
-             {data.isFallback ? (
+             {data && data.isFallback ? (
                  <span className="text-[10px] uppercase tracking-wider text-stone-500 bg-stone-100 px-2 py-0.5 rounded mt-1 border border-stone-200">Fallback Mode</span>
-             ) : data.templateId ? (
+             ) : data && data.templateId ? (
                  <span className="text-[10px] uppercase tracking-wider text-white bg-gold-600 px-2 py-0.5 rounded mt-1 shadow-sm">Template Matched</span>
              ) : null}
         </div>

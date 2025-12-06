@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Upload, Settings, Info, Camera } from 'lucide-react';
 import { InferredParameters, PricingConfig, CostBreakdown, Country } from '../types';
-import { DEFAULT_CONFIG, DEFAULT_INFERENCE, MOCK_MARKET_RATES } from '../constants';
+import { DEFAULT_CONFIG, BLANK_INFERENCE, MOCK_MARKET_RATES } from '../constants';
 import { calculatePricing } from '../services/pricingService';
 import InferenceForm from '../components/InferenceForm';
 import ResultsPanel from '../components/ResultsPanel';
@@ -11,7 +11,7 @@ const Home: React.FC = () => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   
-  const [inferredData, setInferredData] = useState<InferredParameters>(DEFAULT_INFERENCE);
+  const [inferredData, setInferredData] = useState<InferredParameters>(BLANK_INFERENCE);
   const [config, setConfig] = useState<PricingConfig>(DEFAULT_CONFIG);
   const [breakdown, setBreakdown] = useState<CostBreakdown | null>(null);
   const [showConfig, setShowConfig] = useState(false);
@@ -197,7 +197,8 @@ const Home: React.FC = () => {
                     <ResultsPanel 
                         breakdown={breakdown} 
                         currency="USD" 
-                        country={config.country} 
+                        country={config.country}
+                        inferredData={inferredData}
                     />
                 ) : (
                     <div className="bg-white rounded-xl shadow-sm border border-stone-200 h-full flex flex-col items-center justify-center text-center p-10 opacity-50">

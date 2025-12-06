@@ -40,6 +40,19 @@ export const DEFAULT_INFERENCE: any = {
   reasoning: 'Awaiting image upload...'
 };
 
+export const BLANK_INFERENCE: any = {
+  jewelryType: JewelryType.RING,
+  subtype: '',
+  metalType: MetalType.GOLD_14K,
+  metalWeightGrams: 0,
+  gemstoneType: '',
+  gemstoneCount: 0,
+  gemstoneTotalCarat: 0,
+  complexity: Complexity.LOW,
+  confidenceScore: 0,
+  reasoning: 'Awaiting image upload...'
+};
+
 // Data derived from user provided tables
 export const MASTER_TEMPLATES: JewelryTemplate[] = [
   // Rings

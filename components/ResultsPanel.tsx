@@ -1,5 +1,5 @@
 import React from 'react';
-import { CostBreakdown, Country } from '../types';
+import { CostBreakdown, Country, InferredParameters } from '../types';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { DollarSign, TrendingUp, Globe, Box } from 'lucide-react';
 
@@ -7,9 +7,10 @@ interface Props {
   breakdown: CostBreakdown;
   currency: string;
   country: Country;
+  inferredData?: InferredParameters;
 }
 
-const ResultsPanel: React.FC<Props> = ({ breakdown, currency, country }) => {
+const ResultsPanel: React.FC<Props> = ({ breakdown, currency, country, inferredData }) => {
   
   const chartData = [
     { name: 'Metal', value: breakdown.metalCost, color: '#d1a06d' }, // Gold-400
@@ -23,8 +24,116 @@ const ResultsPanel: React.FC<Props> = ({ breakdown, currency, country }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-stone-200 p-6 flex flex-col h-full">
+    <div className="bg-white rounded-xl shadow-sm border border-stone-200 p-6 flex flex-col h-full overflow-y-auto">
         <h2 className="text-xl font-serif font-semibold text-stone-900 mb-6">Quote Generation</h2>
+
+        {/* Parameter Comparison Table */}
+        {inferredData && (
+          <div className="mb-6 border border-stone-200 rounded-lg overflow-hidden">
+            <div className="bg-stone-100 px-4 py-2 border-b border-stone-200">
+              <h3 className="text-sm font-semibold text-stone-700">Parameter Comparison Table</h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead className="bg-stone-50">
+                  <tr>
+                    <th className="px-4 py-2 text-left font-semibold text-stone-600 border-b border-stone-200">Parameter</th>
+                    <th className="px-4 py-2 text-left font-semibold text-stone-600 border-b border-stone-200">AI Inferred Value</th>
+                    <th className="px-4 py-2 text-left font-semibold text-stone-600 border-b border-stone-200">Template Value</th>
+                    <th className="px-4 py-2 text-left font-semibold text-stone-600 border-b border-stone-200">Final Value Used</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-stone-100">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Jewelry Type</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.jewelryType}</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.matchedTemplate?.category || '-'}</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.jewelryType}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100 bg-stone-50/50">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Subtype</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.aiOriginalValues?.subtype || inferredData.subtype}</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.matchedTemplate?.description || '-'}</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.subtype}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Template ID</td>
+                    <td className="px-4 py-2 text-stone-400">-</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.matchedTemplate?.id || '-'}</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.templateId || '-'}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100 bg-stone-50/50">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Metal Type</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.metalType}</td>
+                    <td className="px-4 py-2 text-stone-400">-</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.metalType}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Metal Weight (g)</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.aiOriginalValues?.metalWeightGrams.toFixed(2) || inferredData.metalWeightGrams.toFixed(2)}</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.matchedTemplate?.metalWeight.toFixed(2) || '-'}</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.metalWeightGrams.toFixed(2)}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100 bg-stone-50/50">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Gemstone Type</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.gemstoneType}</td>
+                    <td className="px-4 py-2 text-stone-400">-</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.gemstoneType}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Gemstone Count</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.gemstoneCount}</td>
+                    <td className="px-4 py-2 text-stone-400">-</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.gemstoneCount}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100 bg-stone-50/50">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Total Carat Weight</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.aiOriginalValues?.gemstoneTotalCarat.toFixed(2) || inferredData.gemstoneTotalCarat.toFixed(2)}</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.matchedTemplate?.gemstoneCarat ? inferredData.matchedTemplate.gemstoneCarat.toFixed(2) : '-'}</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.gemstoneTotalCarat.toFixed(2)}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Complexity</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.aiOriginalValues?.complexity || inferredData.complexity}</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.matchedTemplate?.complexity || '-'}</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.complexity}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100 bg-stone-50/50">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Labor Cost ($)</td>
+                    <td className="px-4 py-2 text-stone-400">-</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.matchedTemplate ? formatCurrency(inferredData.matchedTemplate.laborCost) : '-'}</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{formatCurrency(breakdown.laborCost)}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Findings Cost ($)</td>
+                    <td className="px-4 py-2 text-stone-400">-</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.matchedTemplate ? formatCurrency(inferredData.matchedTemplate.findingsCost) : '-'}</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{formatCurrency(breakdown.findingsCost)}</td>
+                  </tr>
+                  <tr className="border-b border-stone-100 bg-stone-50/50">
+                    <td className="px-4 py-2 text-stone-600 font-medium">Confidence Score</td>
+                    <td className="px-4 py-2 text-stone-800">{inferredData.confidenceScore}%</td>
+                    <td className="px-4 py-2 text-stone-400">-</td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">{inferredData.confidenceScore}%</td>
+                  </tr>
+                  <tr className={inferredData.isFallback ? 'bg-yellow-50' : ''}>
+                    <td className="px-4 py-2 text-stone-600 font-medium">Mode</td>
+                    <td className="px-4 py-2 text-stone-800" colSpan={2}>
+                      {inferredData.isFallback ? (
+                        <span className="text-yellow-700 font-medium">⚠ Fallback Mode</span>
+                      ) : (
+                        <span className="text-green-700 font-medium">✓ Template Matched</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-2 text-stone-900 font-semibold">
+                      {inferredData.isFallback ? 'AI Estimation' : 'Template Applied'}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
 
         {/* Big Numbers */}
         <div className="grid grid-cols-2 gap-4 mb-8">
